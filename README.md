@@ -42,7 +42,7 @@ This fork exists so the code that actually runs can be released and pinned.
 
 ## What this fork fixes
 
-Everything upstream's fix does, plus six things it does not:
+Everything upstream's fix does, plus eight things it does not:
 
 | Fix | Without it |
 |---|---|
@@ -53,8 +53,10 @@ Everything upstream's fix does, plus six things it does not:
 | `async_unload_platforms()` replaces the per-platform unload loop | reload raises `has already been setup!` |
 | Event-session watchdog reopens a silent session | after a router reboot HA silently stops seeing every light change until restarted |
 | `via_device_id` replaces `via_device` | breaks in HA 2027.8 |
+| `CONN_CLASS_LOCAL_PUSH` removed | integration fails to load on HA 2027.5+ |
+| Thermostat uses the `native_` temperature names (needs HA 2026.11+) | thermostat breaks in HA 2027.11 |
 
-That last one deserves a warning if you are patching this yourself: the two
+The `via_device_id` change deserves a warning if you are patching this yourself: the two
 are **not** interchangeable. `via_device` took an identifier tuple, while
 `via_device_id` takes a device registry **id**. Renaming the key in place is
 accepted silently and detaches every device from its gateway. This fork

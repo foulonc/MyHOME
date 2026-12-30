@@ -141,7 +141,7 @@ class MyHOMEClimate(MyHOMEEntity, ClimateEntity):
         self._standalone = standalone
         self._central = True if self._where == "#0" else central
 
-        self._attr_temperature_unit = UnitOfTemperature.CELSIUS
+        self._attr_native_temperature_unit = UnitOfTemperature.CELSIUS
         self._attr_precision = 0.1
         self._attr_target_temperature_step = 0.5
         self._attr_min_temp = 5
@@ -166,7 +166,7 @@ class MyHOMEClimate(MyHOMEEntity, ClimateEntity):
             self._attr_supported_features |= ClimateEntityFeature.FAN_MODE
             self._attr_fan_modes = [FAN_AUTO, FAN_LOW, FAN_MEDIUM, FAN_HIGH, FAN_OFF]
 
-        self._attr_current_temperature = None
+        self._attr_native_current_temperature = None
         self._attr_current_humidity = None
         self._target_temperature = None
         self._local_offset = 0
@@ -187,7 +187,7 @@ class MyHOMEClimate(MyHOMEEntity, ClimateEntity):
         )
 
     @property
-    def target_temperature(self) -> float:
+    def native_target_temperature(self) -> float | None:
         if self._local_target_temperature is not None:
             return self._local_target_temperature
         else:
@@ -278,7 +278,7 @@ class MyHOMEClimate(MyHOMEEntity, ClimateEntity):
                 self._gateway_handler.log_id,
                 message.human_readable_log,
             )
-            self._attr_current_temperature = message.main_temperature
+            self._attr_native_current_temperature = message.main_temperature
         elif message.message_type == MESSAGE_TYPE_MAIN_HUMIDITY:
             LOGGER.info(
                 "%s %s",
