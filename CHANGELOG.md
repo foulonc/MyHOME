@@ -5,6 +5,19 @@ Modifications made in this fork, relative to
 satisfy AGPL-3.0 §5(a), which requires a modified work to carry prominent
 notices stating that it was changed.
 
+## 0.9.8 — 2026-12-30
+
+- Removed `CONN_CLASS_LOCAL_PUSH` / `CONNECTION_CLASS` from `config_flow.py`.
+  Home Assistant no longer reads it and drops the constant in 2027.5, after
+  which the import would fail and take the whole integration down.
+- `MyHOMEClimate` (`climate.py`) now uses `native_target_temperature`,
+  `_attr_native_current_temperature` and `_attr_native_temperature_unit`. The
+  old names stop working in Home Assistant 2027.11.
+- Minimum Home Assistant version raised to **2026.11.0** (`hacs.json`), the
+  first release that has the `native_` names.
+- `tests/test_climate_native_temperature.py` added: fails on 0.9.7, passes
+  here.
+
 ## 0.9.7 — 2026-11-02
 
 - Event-session watchdog in `MyHOMEGatewayHandler.listening_loop`
